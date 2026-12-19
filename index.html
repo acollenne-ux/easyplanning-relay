@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>easy planning — démonstration</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #F7F2E7; color: #232019;
+           max-width: 34rem; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.5; }
+    a { color: #1F5E4C; }
+    .box { background: #FFFDF6; border: 1px solid #E3DAC6; border-radius: 6px; padding: 1.25rem; }
+  </style>
+</head>
+<body>
+  <h1>easy planning — démonstration</h1>
+  <div class="box">
+    <p id="status">Recherche du serveur de démonstration…</p>
+    <p><a id="link" href="relay.json">Ouvrir la démonstration</a></p>
+    <p><a href="easy-planning-v2.apk">Télécharger l'APK Android (easy-planning-v2.apk)</a></p>
+  </div>
+  <p>Cette page a une adresse stable ; le serveur de démonstration derrière peut changer.
+     La redirection est automatique dès que le relai répond.</p>
+  <script>
+    fetch("relay.json", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && typeof j.api === "string" && j.api.indexOf("https://") === 0) {
+          document.getElementById("link").href = j.api;
+          document.getElementById("status").textContent = "Serveur trouvé — redirection…";
+          location.replace(j.api);
+        } else {
+          document.getElementById("status").textContent = "Serveur de démonstration momentanément indisponible — réessayez dans quelques minutes.";
+        }
+      })
+      .catch(function () {
+        document.getElementById("status").textContent = "Relai indisponible — réessayez dans quelques minutes.";
+      });
+  </script>
+</body>
+</html>
